@@ -50,7 +50,6 @@ function setupModalClosing() {
     };
 }
 
-
 /**
  * Abre el modal de creación/edición.
  * @param {Object} [team=null] - El objeto equipo si es edición.
