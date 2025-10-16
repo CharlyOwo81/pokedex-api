@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex</title>
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+    
+    <header>
+        <nav class="nav">
+            <img src="./img/logo.png" alt="Logo Pokédex">
+            <ul class="nav-list">
+                <li class="nav-item"><button class="btn btn-header" id="ver-todos">Ver todos</button></li> 
+                <li class="nav-item"><button class="btn btn-header normal" id="normal">Normal</button></li>
+                <li class="nav-item"><button class="btn btn-header fire" id="fire">Fire</button></li>
+                <li class="nav-item"><button class="btn btn-header water" id="water">Water</button></li>
+                <li class="nav-item"><button class="btn btn-header grass" id="grass">Grass</button></li>
+                <li class="nav-item"><button class="btn btn-header electric" id="electric">Electric</button></li>
+                <li class="nav-item"><button class="btn btn-header ice" id="ice">Ice</button></li>
+                <li class="nav-item"><button class="btn btn-header fighting" id="fighting">Fighting</button></li>
+                <li class="nav-item"><button class="btn btn-header poison" id="poison">Poison</button></li>
+                <li class="nav-item"><button class="btn btn-header ground" id="ground">Ground</button></li>
+                <li class="nav-item"><button class="btn btn-header flying" id="flying">Flying</button></li>
+                <li class="nav-item"><button class="btn btn-header psychic" id="psychic">Psychic</button></li>
+                <li class="nav-item"><button class="btn btn-header bug" id="bug">Bug</button></li>
+                <li class="nav-item"><button class="btn btn-header rock" id="rock">Rock</button></li>
+                <li class="nav-item"><button class="btn btn-header ghost" id="ghost">Ghost</button></li>
+                <li class="nav-item"><button class="btn btn-header dark" id="dark">Dark</button></li>
+                <li class="nav-item"><button class="btn btn-header dragon" id="dragon">Dragon</button></li>
+                <li class="nav-item"><button class="btn btn-header steel" id="steel">Steel</button></li>
+                <li class="nav-item"><button class="btn btn-header fairy" id="fairy">Fairy</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="todos">
+            <div class="pokemon-todos" id="listaPokemon">
+                </div>
+        </div>
+    </main>
+
+    <div id="modal-create" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" data-modal="modal-create">&times;</span>
+            <h2 id="modalTitle">Crear Nuevo Equipo</h2>
+            <div class="team-creator">
+                <input type="hidden" id="editingTeamId">
+                
+                <input type="text" id="modalTeamName" placeholder="Nombre del Equipo"> 
+                
+                <input type="hidden" id="memberInput" value=""> 
+
+                <p style="font-weight: bold; margin-bottom: 5px;">Miembros en el equipo (Máx 6):</p>
+                
+                <div id="searchContainer" style="min-height: 80px; margin-bottom: 15px;"></div>
+
+                <ul id="memberDraftList" style="list-style: none; padding: 0;"></ul>
+
+                <button id="saveTeamBtn" class="btn btn-header dragon" style="margin-top: 15px;">Guardar Equipo</button>
+                <p id="teamMessage" style="color: red; margin-top: 10px;"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-details" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" data-modal="modal-details">&times;</span>
+            <h2 id="detailsTeamName">Detalles del Equipo</h2>
+            <div id="enrichedTeamDetails">
+                </div>
+        </div>
+    </div>
+
+    <div id="modal-manage" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" data-modal="modal-manage">&times;</span>
+            <h2>Gestión de Equipos</h2>
+            <p id="manageMessage" style="color: green; margin-top: 10px;"></p>
+            
+            <ul id="teamsManagementList" class="team-list">
+                </ul>
+        </div>
+    </div>
+
+
+    <div class="team-list-container fixed-bottom-right">
+        <h3>Acciones de Equipo</h3>
+        
+        <button id="openCreateModalBtn" class="btn btn-header dragon" style="width: 100%; margin-bottom: 10px;">+ Nuevo Equipo</button>
+        
+        <button id="openManageModalBtn" class="btn btn-header steel" style="width: 100%;">
+            Ver/Gestionar Equipos
+        </button>
+
+        </div>
+
+    <script type="module" src="./js/main.js"></script>
+
+</body>
+</html>
