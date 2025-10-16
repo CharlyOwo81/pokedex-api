@@ -44,9 +44,9 @@ function setupModalClosing() {
 
     // Lógica para cerrar modales al hacer clic fuera
     window.onclick = (event) => {
-        if (event.target === DOM.modalCreate) DOM.modalCreate.style.display = 'none';
-        if (event.target === DOM.modalDetails) DOM.modalDetails.style.display = 'none';
-        if (event.target === DOM.modalManage) DOM.modalManage.style.display = 'none';
+        if (DOM.modalCreate && event.target === DOM.modalCreate) DOM.modalCreate.style.display = 'none'; // <-- Verificación con &&
+        if (DOM.modalDetails && event.target === DOM.modalDetails) DOM.modalDetails.style.display = 'none'; // <-- Verificación con &&
+        if (DOM.modalManage && event.target === DOM.modalManage) DOM.modalManage.style.display = 'none'; // <-- Verificación con &&
     };
 }
 
@@ -80,7 +80,8 @@ export function openCreateModal(team = null) {
     }
 
     DOM.modalCreate.style.display = 'block';
-    DOM.modalManage.style.display = 'none'; // Asegura que el de gestión se oculte
+    if (DOM.modalManage) DOM.modalManage.style.display = 'none';
+    if (DOM.modalDetails) DOM.modalDetails.style.display = 'none';
 }
 
 /**
@@ -89,8 +90,8 @@ export function openCreateModal(team = null) {
 function openManageModal() {
     loadTeams(); // Recarga la lista para asegurar que esté actualizada
     DOM.modalManage.style.display = 'block';
-    DOM.modalCreate.style.display = 'none';
-    DOM.modalDetails.style.display = 'none';
+    if (DOM.modalCreate) DOM.modalCreate.style.display = 'none'; // <-- AÑADIDO
+    if (DOM.modalDetails) DOM.modalDetails.style.display = 'none'; // <-- AÑADIDO
 }
 
 
@@ -166,6 +167,8 @@ async function showTeamDetails(id) {
     enrichedTeamDetails.innerHTML = '<p>Consultando la base de datos y enriqueciendo con PokeAPI...</p>';
     
     DOM.modalDetails.style.display = 'block';
+
+    if (DOM.modalManage) DOM.modalManage.style.display = 'none';
 
     try {
         const teamDetails = await API.fetchTeamDetails(id);
